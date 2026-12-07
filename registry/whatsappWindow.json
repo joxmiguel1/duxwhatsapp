@@ -3,11 +3,11 @@
     "name": "WhatsApp Window",
     "capabilities": ["dankbar-widget"],
     "category": "utilities",
-    "repo": "https://github.com/TU_USUARIO/dms-whatsapp-window",
-    "author": "TU_NOMBRE",
+    "repo": "https://github.com/joxmiguel1/dms-whatsapp-window",
+    "author": "joxmiguel1",
     "description": "WhatsApp Web como ventana normal del compositor, con contador de no leidos en la barra, notificaciones en el centro de DMS y arranque automatico al iniciar sesion.",
     "dependencies": ["python3", "python3-pyqt6-webengine", "xdg-utils"],
     "compositors": ["niri", "hyprland", "sway"],
     "distro": ["any"],
-    "screenshot": "https://raw.githubusercontent.com/TU_USUARIO/dms-whatsapp-window/main/docs/screenshot.png"
+    "screenshot": "https://raw.githubusercontent.com/joxmiguel1/dms-whatsapp-window/main/docs/screenshot.png"
 }
