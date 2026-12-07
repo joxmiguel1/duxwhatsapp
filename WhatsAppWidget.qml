@@ -12,7 +12,7 @@ PluginComponent {
     id: root
 
     readonly property string helperPath: decodeURIComponent(Qt.resolvedUrl("helper/whatsapp.py").toString().replace(/^file:\/\//, ""))
-    readonly property string statePath: Quickshell.env("XDG_RUNTIME_DIR") + "/whatsapp-window/state.json"
+    readonly property string statePath: Quickshell.env("XDG_RUNTIME_DIR") + "/duxwhatsapp/state.json"
     readonly property string iconSource: Qt.resolvedUrl("assets/whatsapp.svg")
 
     // Estado que publica el helper: { "whatsapp": { unread, favicon, audible, muted } }

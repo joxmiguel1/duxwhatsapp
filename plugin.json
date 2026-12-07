@@ -1,6 +1,6 @@
 {
-    "id": "whatsappWindow",
-    "name": "WhatsApp Window",
+    "id": "duxwhatsapp",
+    "name": "DuxWhatsApp",
     "description": "WhatsApp Web as a normal compositor window inside DMS: unread badge in the bar, notifications in the DMS notification center, crisp icon, and it opens at login.",
     "version": "1.0.0",
     "author": "Josemiguel Lizarraga",

@@ -41,8 +41,8 @@ def default_spec():
     }
 DATA_HOME = os.environ.get("XDG_DATA_HOME", os.path.expanduser("~/.local/share"))
 CACHE_HOME = os.environ.get("XDG_CACHE_HOME", os.path.expanduser("~/.cache"))
-DATA_DIR = os.path.join(DATA_HOME, "whatsapp-window")
-CACHE_DIR = os.path.join(CACHE_HOME, "whatsapp-window")
+DATA_DIR = os.path.join(DATA_HOME, "duxwhatsapp")
+CACHE_DIR = os.path.join(CACHE_HOME, "duxwhatsapp")
 
 # Seconds: a toggle right after a focus-loss hide keeps the popup hidden
 # (clicking the bar button first takes focus away, then sends the toggle).
@@ -76,8 +76,8 @@ ICON_FONT_GLOBS = [
 def runtime_dir():
     base = os.environ.get("XDG_RUNTIME_DIR")
     if not base:
-        sys.exit("whatsapp-window: XDG_RUNTIME_DIR is not set")
-    path = os.path.join(base, "whatsapp-window")
+        sys.exit("duxwhatsapp: XDG_RUNTIME_DIR is not set")
+    path = os.path.join(base, "duxwhatsapp")
     os.makedirs(path, mode=0o700, exist_ok=True)
     os.chmod(path, 0o700)
     return path
@@ -357,14 +357,14 @@ def send(payload):
             time.sleep(0.1)
             if try_send(sock_path, data):
                 return 0
-    print("whatsapp-window: el daemon no arranco", file=sys.stderr)
+    print("duxwhatsapp: el daemon no arranco", file=sys.stderr)
     return 1
 
 
 def spawn_daemon(rdir, app_id):
     log = open(os.path.join(rdir, "daemon.log"), "ab")
     # Tags every audio stream of this daemon for audio mixers.
-    env = dict(os.environ, PULSE_PROP="application.id='whatsapp-window'")
+    env = dict(os.environ, PULSE_PROP="application.id='duxwhatsapp'")
     subprocess.Popen([sys.executable, os.path.abspath(__file__), "daemon", app_id],
                      stdin=subprocess.DEVNULL, stdout=log, stderr=log, env=env,
                      start_new_session=True)
@@ -406,10 +406,10 @@ def run_daemon(own_app):
     # QApplication (not QGuiApplication): platform themes such as KDE's only
     # provide their native file dialog to widget applications.
     app = QApplication([sys.argv[0]])
-    app.setApplicationName("whatsapp-window")
+    app.setApplicationName("duxwhatsapp")
     # Wayland app_id, and so the compositor's icon lookup, comes from the
     # desktop file name: write_desktop_entry() keeps that file in step.
-    app.setDesktopFileName("whatsapp-window")
+    app.setDesktopFileName("duxwhatsapp")
     app.setQuitOnLastWindowClosed(False)
 
     sock_path = socket_path(rdir, own_app)
@@ -417,7 +417,7 @@ def run_daemon(own_app):
     state_path = os.path.join(rdir, "state.d", own_app + ".json")
 
     def log(*args):
-        print("whatsapp-window:", *args, file=sys.stderr, flush=True)
+        print("duxwhatsapp:", *args, file=sys.stderr, flush=True)
 
     def call(obj, method, *args):
         """Devuelve False si el metodo no existe o la llamada fallo."""
@@ -473,7 +473,7 @@ def run_daemon(own_app):
 
         @pyqtSlot()
         def openSettings(self):
-            run_quiet(["dms", "ipc", "call", "settings", "openWith", "plugin:whatsappWindow"])
+            run_quiet(["dms", "ipc", "call", "settings", "openWith", "plugin:duxwhatsapp"])
 
         @pyqtSlot(str, str, str)
         def notify(self, app_id, title, body):
@@ -668,7 +668,7 @@ def run_daemon(own_app):
             """Bring this app's window to the front. A normal toplevel cannot
             be raised by requestActivate() from a background process, so ask
             the compositor (niri) instead."""
-            desktop = "whatsapp-window"
+            desktop = "duxwhatsapp"
             try:
                 out = subprocess.run(["niri", "msg", "--json", "windows"],
                                      capture_output=True, text=True, timeout=3).stdout
@@ -688,9 +688,9 @@ def run_daemon(own_app):
             # tamano. El favicon de la pagina es de 16 px y se ve borroso.
             icon = PLUGIN_ICON if os.path.exists(PLUGIN_ICON) else (self.favicon or "web")
             path = os.path.join(os.path.expanduser("~/.local/share/applications"),
-                                "whatsapp-window.desktop")
+                                "duxwhatsapp.desktop")
             body = ("[Desktop Entry]\nType=Application\nName=%s\n"
-                    "Exec=whatsapp-window\nIcon=%s\nNoDisplay=true\n"
+                    "Exec=duxwhatsapp\nIcon=%s\nNoDisplay=true\n"
                     "StartupNotify=false\nTerminal=false\n") % (name, icon)
             try:
                 os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -710,7 +710,7 @@ def run_daemon(own_app):
                 os.makedirs(cache_dir, exist_ok=True)
                 profile = QQuickWebEngineProfile(self)
                 # Paths before the name: otherwise Qt first opens the profile
-                # in its default folder (~/.local/share/whatsapp-window/QtWebEngine).
+                # in its default folder (~/.local/share/duxwhatsapp/QtWebEngine).
                 profile.setPersistentStoragePath(data_dir)
                 profile.setCachePath(cache_dir)
                 profile.setStorageName("whatsapp-window")
