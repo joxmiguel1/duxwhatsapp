@@ -1,7 +1,7 @@
 {
     "id": "whatsappWindow",
     "name": "WhatsApp Window",
-    "description": "WhatsApp Web en una ventana normal del compositor: contador de no leidos en la barra, notificaciones en el centro de DMS, icono nitido y arranque automatico al iniciar sesion.",
+    "description": "WhatsApp Web as a normal compositor window inside DMS: unread badge in the bar, notifications in the DMS notification center, crisp icon, and it opens at login.",
     "version": "1.0.0",
     "author": "Josemiguel Lizarraga",
     "license": "GPL-3.0-or-later",
