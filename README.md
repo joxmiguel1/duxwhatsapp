@@ -82,6 +82,17 @@ python3 ~/.config/dms/plugins/whatsappWindow/helper/whatsapp.py send '{"cmd":"qu
 python3 ~/.config/dms/plugins/whatsappWindow/helper/whatsapp.py send '{"cmd":"toggle"}'
 ```
 
+## Limitaciones conocidas
+
+- Traer al frente una ventana ya abierta usa `niri msg`; en Hyprland/Sway el clic
+  simplemente vuelve a pedir foco (la ventana sigue abriendo bien, solo no la
+  enfoca desde la barra).
+- El badge de no leídos sale del título de la página: WhatsApp lo pone cuando hay
+  mensajes sin leer, pero si tienes la conversación abierta y enfocada puede
+  quedarse en cero, igual que en el navegador.
+- Llamadas de video dependen de WebEngine: funcionan cámara y micrófono, no la
+  compartición de pantalla.
+
 ## Publicarlo en el registro de plugins
 
 `registry/whatsappWindow.json` ya tiene la entrada con el formato del registro:
