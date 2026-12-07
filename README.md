@@ -1,5 +1,7 @@
 # WhatsApp Window — plugin para DMS (Dux Shell)
 
+**English:** WhatsApp Web as a real window in DMS — dock and window list, unread badge in the bar, notifications in the DMS notification center, opens at login. Install with `dms plugins install whatsappWindow` (needs `python-pyqt6-webengine`).
+
 WhatsApp Web como **ventana normal del compositor** dentro de DankMaterialShell:
 sale en el dock y en la lista de ventanas, se tilea como cualquier app, muestra
 el **contador de no leídos** en el botón de la barra, manda las notificaciones al

@@ -1,13 +1,25 @@
 {
     "id": "whatsappWindow",
     "name": "WhatsApp Window",
-    "capabilities": ["dankbar-widget"],
+    "capabilities": [
+        "dankbar-widget"
+    ],
     "category": "utilities",
     "repo": "https://github.com/joxmiguel1/dms-whatsapp-window",
     "author": "joxmiguel1",
-    "description": "WhatsApp Web como ventana normal del compositor, con contador de no leidos en la barra, notificaciones en el centro de DMS y arranque automatico al iniciar sesion.",
-    "dependencies": ["python3", "python3-pyqt6-webengine", "xdg-utils"],
-    "compositors": ["niri", "hyprland", "sway"],
-    "distro": ["any"],
+    "description": "WhatsApp Web as a normal compositor window inside DMS: unread badge in the bar, notifications in the DMS notification center, crisp icon, and it opens at login.",
+    "dependencies": [
+        "python3",
+        "python3-pyqt6-webengine",
+        "xdg-utils"
+    ],
+    "compositors": [
+        "niri",
+        "hyprland",
+        "sway"
+    ],
+    "distro": [
+        "any"
+    ],
     "screenshot": "https://raw.githubusercontent.com/joxmiguel1/dms-whatsapp-window/main/docs/screenshot.png"
 }
