@@ -1,6 +1,6 @@
-# WhatsApp Window — plugin para DMS (Dux Shell)
+# DuxWhatsApp — plugin para DMS (Dux Shell)
 
-**English:** WhatsApp Web as a real window in DMS — dock and window list, unread badge in the bar, notifications in the DMS notification center, opens at login. Install with `dms plugins install whatsappWindow` (needs `python-pyqt6-webengine`).
+**English:** WhatsApp Web as a real window in DMS — dock and window list, unread badge in the bar, notifications in the DMS notification center, opens at login. Install with `dms plugins install duxwhatsapp` (needs `python-pyqt6-webengine`).
 
 WhatsApp Web como **ventana normal del compositor** dentro de DankMaterialShell:
 sale en el dock y en la lista de ventanas, se tilea como cualquier app, muestra
@@ -27,24 +27,24 @@ El `startupCheck` del plugin avisa si falta algo.
 Con el plugin ya en el registro:
 
 ```sh
-dms plugins install whatsappWindow
+dms plugins install duxwhatsapp
 ```
 
 Desde el repo, a mano:
 
 ```sh
-git clone https://github.com/joxmiguel1/dms-whatsapp-window ~/.config/dms/plugins/whatsappWindow
+git clone https://github.com/joxmiguel1/duxwhatsapp ~/.config/dms/plugins/duxwhatsapp
 dms ipc call plugin-scan scan
-dms ipc call plugins enable whatsappWindow
+dms ipc call plugins enable duxwhatsapp
 ```
 
 Después agrega el widget: **Ajustes → Bar widgets** (o Dock → widgets) y elige
-*WhatsApp Window*. Al entrar al escritorio, la ventana se abre sola y solo hay
+*DuxWhatsApp*. Al entrar al escritorio, la ventana se abre sola y solo hay
 que escanear el QR la primera vez.
 
 ## Ajustes
 
-**Ajustes → Plugins → WhatsApp Window**
+**Ajustes → Plugins → DuxWhatsApp**
 
 | Ajuste | Qué hace |
 |---|---|
@@ -78,8 +78,8 @@ assets/                icono vectorial + PNG para el botón y la ventana
 Si el botón deja de responder, un daemon nuevo lo arregla:
 
 ```sh
-python3 ~/.config/dms/plugins/whatsappWindow/helper/whatsapp.py send '{"cmd":"quit"}'
-python3 ~/.config/dms/plugins/whatsappWindow/helper/whatsapp.py send '{"cmd":"toggle"}'
+python3 ~/.config/dms/plugins/duxwhatsapp/helper/whatsapp.py send '{"cmd":"quit"}'
+python3 ~/.config/dms/plugins/duxwhatsapp/helper/whatsapp.py send '{"cmd":"toggle"}'
 ```
 
 ## Limitaciones conocidas
@@ -95,8 +95,8 @@ python3 ~/.config/dms/plugins/whatsappWindow/helper/whatsapp.py send '{"cmd":"to
 
 ## Publicarlo en el registro de plugins
 
-`registry/whatsappWindow.json` ya tiene la entrada con el formato del registro:
-cópialo a `plugins/<tu-usuario>-whatsapp-window.json` en un fork de
+`registry/duxwhatsapp.json` ya tiene la entrada con el formato del registro:
+cópialo a `plugins/<tu-usuario>-duxwhatsapp.json` en un fork de
 [duxlabs-dev/dux-plugin-registry](https://github.com/duxlabs-dev/dux-plugin-registry)
 y abre el PR (ahí piden escribir el texto del PR uno mismo y declarar el uso de IA).
 

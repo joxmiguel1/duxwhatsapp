@@ -134,6 +134,10 @@ Window {
                 win.visible = true;
                 win.requestActivate();
             }
+            // Al abrirse antes de que la pagina este lista, Chromium puede dejar
+            // un cuadro en negro: ocultar y mostrar la vista lo repinta.
+            view.visible = false;
+            view.visible = true;
         }
     }
 

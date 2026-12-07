@@ -5,7 +5,7 @@ import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
-    pluginId: "whatsappWindow"
+    pluginId: "duxwhatsapp"
 
     StyledText {
         width: parent.width
