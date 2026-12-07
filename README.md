@@ -31,7 +31,7 @@ dms plugins install whatsappWindow
 Desde el repo, a mano:
 
 ```sh
-git clone https://github.com/TU_USUARIO/dms-whatsapp-window ~/.config/dms/plugins/whatsappWindow
+git clone https://github.com/joxmiguel1/dms-whatsapp-window ~/.config/dms/plugins/whatsappWindow
 dms ipc call plugin-scan scan
 dms ipc call plugins enable whatsappWindow
 ```
