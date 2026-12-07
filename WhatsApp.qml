@@ -116,12 +116,25 @@ Window {
         onTriggered: win.reveal(pending)
     }
 
-    // La usa el arranque automatico: abre sin alternar.
+    // La usa el arranque automatico: abre sin alternar. WebEngine puede tardar
+    // en estar listo y perder el primer mapeo, asi que se reafirma al rato.
     function openWindow() {
         win.place(lastPlace);
         win.visible = true;
         win.requestActivate();
         view.forceActiveFocus();
+        reassert.restart();
+    }
+
+    Timer {
+        id: reassert
+        interval: 1500
+        onTriggered: {
+            if (!win.visible) {
+                win.visible = true;
+                win.requestActivate();
+            }
+        }
     }
 
     function reveal(p) {

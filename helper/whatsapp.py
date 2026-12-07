@@ -305,7 +305,10 @@ def send(payload):
         return 2
     if not isinstance(msg, dict):
         return 2
-    data = payload.encode() + b"\n"
+    # Los comandos cortos ({"cmd": "toggle"}) se completan aqui: si se
+    # serializara antes, el daemon recibiria un mensaje sin "app" y lo ignoraria.
+    msg.setdefault("app", default_spec())
+    data = json.dumps(msg).encode() + b"\n"
     cmd = msg.get("cmd")
 
     if cmd == "quit":
@@ -323,7 +326,6 @@ def send(payload):
                 return 0
             time.sleep(0.2)
 
-    msg.setdefault("app", default_spec())
     spec = msg.get("app")
     app_id = spec.get("id") if isinstance(spec, dict) else msg.get("id")
     if not valid_app_id(app_id):
@@ -418,8 +420,9 @@ def run_daemon(own_app):
         print("whatsapp-window:", *args, file=sys.stderr, flush=True)
 
     def call(obj, method, *args):
-        QMetaObject.invokeMethod(obj, method, Qt.ConnectionType.DirectConnection,
-                                 *[Q_ARG(QVariant, a) for a in args])
+        """Devuelve False si el metodo no existe o la llamada fallo."""
+        return QMetaObject.invokeMethod(obj, method, Qt.ConnectionType.DirectConnection,
+                                        *[Q_ARG(QVariant, a) for a in args])
 
     class Backend(QObject):
         """Everything Popup.qml needs from the system, plus the state of the
@@ -784,8 +787,15 @@ def run_daemon(own_app):
                 if os.path.exists(marker):
                     return
                 try:
-                    if spec.get("openAtLogin", True):
-                        call(self.ensure(spec), "openWindow")
+                    if not spec.get("openAtLogin", True):
+                        open(marker, "w").close()
+                        return
+                    popup = self.ensure(spec)
+                    if not call(popup, "openWindow"):
+                        # El objeto acaba de nacer y puede no aceptar llamadas aun:
+                        # un solo reintento corto basta.
+                        QTimer.singleShot(1500, lambda p=popup: call(p, "openWindow"))
+                        log("autostart: primer intento sin respuesta, reintento en 1.5 s")
                     open(marker, "w").close()
                 except Exception as exc:  # noqa: BLE001 - se reintenta al proximo arranque
                     log("no se pudo abrir al iniciar sesion:", exc)
