@@ -1,0 +1,30 @@
+{
+    "id": "whatsappWindow",
+    "name": "WhatsApp Window",
+    "description": "WhatsApp Web en una ventana normal del compositor: contador de no leidos en la barra, notificaciones en el centro de DMS, icono nitido y arranque automatico al iniciar sesion.",
+    "version": "1.0.0",
+    "author": "Josemiguel Lizarraga",
+    "license": "GPL-3.0-or-later",
+    "icon": "chat",
+    "type": "widget",
+    "capabilities": [
+        "dankbar-widget"
+    ],
+    "component": "./WhatsAppWidget.qml",
+    "settings": "./WhatsAppSettings.qml",
+    "startupCheck": "./StartupCheck.qml",
+    "dependencies": [
+        "python3",
+        "python3-pyqt6-webengine",
+        "xdg-utils"
+    ],
+    "permissions": [
+        "settings_read",
+        "settings_write",
+        "process"
+    ],
+    "requires_dms": ">=2.0.0",
+    "compositors": [
+        "any"
+    ]
+}
